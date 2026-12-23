@@ -53,7 +53,7 @@ In Task 1 this is already visible. RAX first gets `value_a` = 100 (0x64), then `
 
 After step 1: EAX = `0x9ABCDEF0`, AX = `0xDEF0`, AH = `0xDE`, AL = `0xF0`.
 
-Writing to AL changes only the last byte and writing to AX changes only the last 2 bytes, everything above stays the same. Writing to EAX is different, the upper 32 bits of RAX become zero. This is a rule of x86-64. If we write movzx for AL and AX it would also set zero above it.
+Writing to AL changes only the last byte and writing to AX changes only the last 2 bytes, everything above stays the same. Writing to EAX is different, the upper 32 bits of RAX become zero. This is a rule of x86-64.
 
 ![RAX initial](docs/screenshots/02_rax_initial.png)
 ![After AL](docs/screenshots/03_after_al.png)
@@ -122,6 +122,8 @@ I load the array address with `lea rbx, [rel numbers]`. LEA puts the address int
 In direct addressing the address is the label. In register indirect addressing the address is in a register. Based-indexed adds the index times the element size. Displacement adds a fixed number to the address.
 
 ![Addressing memory](docs/screenshots/06_addressing_memory.png)
+
+---
 
 ## D. Processor Flags
 
@@ -215,6 +217,7 @@ I used SASM on Windows in 64-bit mode.
 4. Press Ctrl+F9 to build.
 5. Press F9 to run. The program prints nothing.
 6. To check the values, set breakpoints and press F5 to debug. Press F10 to go step by step. Open Show Registers and Show Memory to see the values.
+
 ---
 
 ## G. Reflection
