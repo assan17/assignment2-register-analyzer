@@ -62,5 +62,17 @@ main:
     mov rax, [rbx + rcx*8 + 16]
     mov [fifth_elem], rax
 
+    ; Zero Flag (ZF)
+    mov rax, 25
+    sub rax, 25
+
+    ; Carry Flag (CF) and Sign Flag (SF)
+    mov ax, 3
+    sub ax, 5
+
+    ; Overflow Flag (OF)
+    mov al, 127
+    add al, 1
+
     xor rax, rax
     ret
