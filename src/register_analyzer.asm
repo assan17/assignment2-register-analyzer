@@ -8,6 +8,8 @@ section .data
     byte_data   db 0x3A
     word_data   dw 0x1234
     numbers     dq 10, 20, 30, 40, 50
+    bit_a       db 0x3C
+    bit_b       db 0x0F
 
 section .bss
     first_direct    resq 1
@@ -16,6 +18,10 @@ section .bss
     second_elem     resq 1
     third_elem      resq 1
     fifth_elem      resq 1
+    and_result      resb 1
+    or_result       resb 1
+    xor_result      resb 1
+    not_result      resb 1
 
 section .text
 global main
@@ -66,13 +72,33 @@ main:
     mov rax, 25
     sub rax, 25
 
-    ; Carry Flag (CF) and Sign Flag (SF)
+    ; Carry Flag (CF),Sign Flag (SF)
     mov ax, 3
     sub ax, 5
 
     ; Overflow Flag (OF)
     mov al, 127
     add al, 1
+
+    ; and
+    mov al, [bit_a]
+    and al, [bit_b]
+    mov [and_result], al
+
+    ; or
+    mov al, [bit_a]
+    or al, [bit_b]
+    mov [or_result], al
+
+    ; xor
+    mov al, [bit_a]
+    xor al, [bit_b]
+    mov [xor_result], al
+
+    ; not
+    mov al, [bit_a]
+    not al
+    mov [not_result], al
 
     xor rax, rax
     ret
