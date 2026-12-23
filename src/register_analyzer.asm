@@ -1,5 +1,5 @@
-; register_analyzer.asm
-; Assignment 2: Registers, Addressing Modes, Processor Flags, Bitwise Operations
+; Serikbek Assanali, IT2607, Intro to Assembly
+; Assignment 2
 
 section .data
     value_a     dq 100
@@ -7,24 +7,60 @@ section .data
     value_c     dq 500
     byte_data   db 0x3A
     word_data   dw 0x1234
+    numbers     dq 10, 20, 30, 40, 50
 
 section .bss
+    first_direct    resq 1
+    first_indirect  resq 1
+    third_indexed   resq 1
+    second_elem     resq 1
+    third_elem      resq 1
+    fifth_elem      resq 1
 
 section .text
 global main
 main:
-    ; Part 1A - Task 1
+    ; Register Assignment
     mov rax, [value_a]
     mov rbx, [value_b]
     mov rcx, [value_c]
     mov al, [byte_data]
     mov dx, [word_data]
 
-    ; Part 1A - Task 2
+    ; Register Relationships
     mov rax, 0x123456789ABCDEF0
     mov al, 0x55
     mov ax, 0x1122
     mov eax, 0xAABBCCDD             ; clears upper 32 bits of rax
+
+    ; Register and Immediate Addressing
+    mov rax, rbx
+    mov rcx, 100
+    mov rdx, 0x1234
+
+    ; Direct Memory Addressing
+    mov rax, [numbers]
+    mov [first_direct], rax
+
+    ; Register Indirect Addressing
+    lea rbx, [rel numbers]
+    mov rax, [rbx]
+    mov [first_indirect], rax
+
+    ; Based-Indexed Addressing
+    mov rcx, 2
+    mov rax, [rbx + rcx*8]
+    mov [third_indexed], rax
+
+    ; Displacement and Indexed Addressing
+    mov rax, [rbx + 8]
+    mov [second_elem], rax
+    mov rcx, 1
+    mov rax, [rbx + rcx*8 + 8]
+    mov [third_elem], rax
+    mov rcx, 2
+    mov rax, [rbx + rcx*8 + 16]
+    mov [fifth_elem], rax
 
     xor rax, rax
     ret
